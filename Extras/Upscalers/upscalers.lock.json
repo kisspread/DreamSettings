@@ -1,0 +1,58 @@
+{
+  "dlss": {
+    "adapter": "DreamSettingsDLSS",
+    "name": "DLSS-UE5.8-8.9.0.zip",
+    "url": "https://developer.nvidia.com/downloads/assets/gameworks/downloads/secure/dlss/ue-dlss-5.8/8.9.0/2026.10.16_ue5.8_dlss4.5plugin_v8.9.0.zip",
+    "download_page": "https://developer.nvidia.com/rtx/dlss",
+    "size": 1166608575,
+    "sha256": "adeeb59b9635794e05252438bf01307bf8a629769e8f0517237363f690bb380c",
+    "plugins": {
+      "DLSS": {
+        "prefix": "Plugins/DLSS/",
+        "descriptor": {"Version": 70, "VersionName": "8.9.0-NGX310.9.16", "EngineVersion": "5.8.0"},
+        "required": ["Source/DLSSBlueprint/DLSSBlueprint.Build.cs"]
+      },
+      "StreamlineNGXCommon": {
+        "prefix": "Plugins/StreamlineNGXCommon/",
+        "descriptor": {"Version": 135, "VersionName": "8.9.0", "EngineVersion": "5.8.0"},
+        "required": ["Source/StreamlineNGXCommon/StreamlineNGXCommon.Build.cs"]
+      }
+    },
+    "notices": {
+      "Documentation/NVIDIA RTX SDK EULA.pdf": "DLSS/Documentation/NVIDIA RTX SDK EULA.pdf"
+    }
+  },
+  "fsr": {
+    "adapter": "DreamSettingsFSR",
+    "name": "FSR-4.1.2.zip",
+    "url": "https://download.amd.com/gpuopen/UE-FSR-4_1_2.zip",
+    "download_page": "https://gpuopen.com/learn/ue-fsr/",
+    "size": 2705716304,
+    "sha256": "9d9b012cbd71cf72b2dd117b9f405cab149aa0701efd6d1d0b582abb51daefe0",
+    "plugins": {
+      "FSR": {
+        "prefix": "UE-FSR-4_1_2/FSR-580/FSR/",
+        "descriptor": {"Version": 1, "VersionName": "4.1.2", "EngineVersion": "5.8.0"},
+        "required": ["Source/FFXFSRTemporalUpscaling/FFXFSRTemporalUpscaling.Build.cs", "Binaries/Win64/amd_fidelityfx_upscaler_dx12.dll"]
+      }
+    },
+    "notices": {
+      "UE-FSR-4_1_2/FSR-580/LICENSE.txt": "FSR/LICENSE.txt"
+    }
+  },
+  "xess": {
+    "adapter": "DreamSettingsXeSS",
+    "name": "XeSS-UE5.8-3.2.0.zip",
+    "url": "https://github.com/GameTechDev/XeSSUnrealPlugin/releases/download/v3.2.0/XeSS_UE5.8_Plugin_v3.2.0.zip",
+    "download_page": "https://github.com/GameTechDev/XeSSUnrealPlugin/releases/tag/v3.2.0",
+    "size": 251334143,
+    "sha256": "f0bb482102f245b452a13f9e899708f0af86710667eb180cac4eb6d007bd80af",
+    "plugins": {
+      "XeSS": {
+        "prefix": "",
+        "descriptor": {"Version": 1, "VersionName": "3.2.0", "EngineVersion": "5.8.0"},
+        "required": ["Source/XeSS/XeSSCore.Build.cs", "Binaries/Win64/UnrealEditor-XeSSCore.dll"]
+      }
+    }
+  }
+}

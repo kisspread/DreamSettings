@@ -7,14 +7,18 @@ providers and persistence; `DreamSettingsUI` contains the DreamGUI FieldNotify p
 depends on DreamMenus. The plugin descriptor requires DreamGUI because the default UI ships in this
 same plugin. The current catalogue includes display modes, resolution, VSync/divisors, frame limits, gamma,
 ten scalability groups, graphics presets, volumetric presets and common rendering overrides.
-The reference UI generates category tabs and rows from that registry. Vendor upscaling, complete audio/input,
-accessibility and bilingual release acceptance are still in progress; this is not the full product.
+The reference UI generates category tabs and rows from that registry. The
+[standalone example](../Examples/README.md) demonstrates the shipped page. Host-specific
+systems such as camera settings, mapped actions and the gameplay benchmark use the
+integration interfaces described below.
 
 ## Open a page from C++
 
 1. Enable DreamSettings and DreamGUI. Add `DreamSettingsUI` and `DreamGUI` to the host module's dependencies.
-2. Compile `Plugin.DreamSettings:Settings/Settings.dui` with DreamMCP. Save the generated
-   `/DreamSettings/UI/WBP_DreamSettings` asset. Include that asset explicitly in the host's cook rules.
+2. Use the shipped `/DreamSettings/UI/WBP_DreamSettings` asset. Include the plugin UI, help
+   and any selected audio resources in the host's cook rules, as shown in the
+   [example configuration](../Examples/SettingsHost/Config/DefaultGame.ini). To edit the shipped
+   layout, compile `Plugin.DreamSettings:Settings/Settings.dui` with DreamMCP and save the result.
 3. Create `UDreamSettingsViewModel` with a world-aware outer, and retain it in a `UPROPERTY`.
 4. Call `Initialize(ULocalPlayer*)`. An initialization failure is exposed through `Status` and `Ready`.
 5. Create the generated `UDreamUserWidget` using `CreateDreamWidget`. Pass the presenter to
@@ -35,9 +39,9 @@ after console handling and before the base implementation. Keyboard navigation a
 this character route exists; validate actual typing. The engine's base viewport client leaves fields
 using a US-keyboard fallback and does not provide correct character input for other layouts.
 
-`ADreamMenusSettingsController` is the integration example, not a plugin requirement. Its input modes
-are deliberately specific to the standalone demo. An existing game's router should restore its own
-previous input mode and focus instead of copying that controller verbatim.
+See `ASettingsHostController::OpenSettings` and `CloseSettings` in the
+[example controller](../Examples/SettingsHost/Source/SettingsHost/SettingsHost.cpp).
+In a game with its own menu routing, have the host restore its previous input mode and focus.
 
 ## Settings contracts
 
@@ -253,6 +257,8 @@ and cold reopening. Full bilingual fonts/text, key/gamepad navigation, theme fac
 shipping cook are tracked in the host plan; a successful P1 compile is not their acceptance.
 
 ## Optional upscaler adapters
+
+See [the companion installer and compatibility table](../Extras/Upscalers/README.md).
 
 The core and UI remain two Runtime modules. Separate DreamSettingsDLSS, DreamSettingsFSR and DreamSettingsXeSS plugins implement `IDreamSettingsUpscaler` and register `DreamSettings.Upscaler` with `IModularFeatures` at PostEngineInit. They depend on their official vendor plugins; DreamSettings itself has no vendor link dependency. Install adapters before starting the game; unloading an adapter during a live settings session is not supported.
 
@@ -759,7 +765,7 @@ uploads without another blocking cover. Changed text revisions still schedule wo
 
 ## Default screen and editor preview
 
-The default layout resolves `/DreamSettings/UI/WBP_DreamSettings` without a layout asset. Its DUI source is `DUI/Settings/Settings.dui`: palette/style resources, a scrollable category rail, current-category highlight, content cards, and persistent page actions. Hosts can supply their own `ScreenClass` and keep the same presenter/session. The example project provides `/Game/Maps/SettingsDefault` to demonstrate this path, alongside its Warcraft example.
+The default layout resolves `/DreamSettings/UI/WBP_DreamSettings` without a layout asset. Its DUI source is `DUI/Settings/Settings.dui`: palette/style resources, a scrollable category rail, current-category highlight, content cards, and persistent page actions. Hosts can supply their own `ScreenClass` and keep the same presenter/session. The standalone example opens the default layout from the engine's Entry map.
 
 The background `/DreamSettings/UI/M_SettingsBackdrop` is an ordinary graph material authored with DreamShader. DreamShader is needed to edit/rebuild its `.dss`, not to run the saved material. Parameters are `BaseColour` (linear RGBA), `AccentColour` (linear RGBA), `LightStrength` (0–1, default 0.35), `GridStrength` (0–0.1, default 0.012), `MotionTime` and `CategoryPulse`. Without a controller the motion clock stays at zero, giving a static background.
 

@@ -1,0 +1,33 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1.0",
+  "FriendlyName": "DreamSettingsDLSS",
+  "Description": "Optional DLSS runtime adapter for DreamSettings.",
+  "Category": "Dream",
+  "CanContainContent": false,
+  "EnabledByDefault": false,
+  "SupportedTargetPlatforms": [
+    "Win64"
+  ],
+  "Modules": [
+    {
+      "Name": "DreamSettingsDLSS",
+      "Type": "Runtime",
+      "LoadingPhase": "PostEngineInit",
+      "PlatformAllowList": [
+        "Win64"
+      ]
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "DreamSettings",
+      "Enabled": true
+    },
+    {
+      "Name": "DLSS",
+      "Enabled": true
+    }
+  ]
+}

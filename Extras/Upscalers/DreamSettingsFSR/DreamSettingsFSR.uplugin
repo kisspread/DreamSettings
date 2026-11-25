@@ -1,0 +1,33 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1.0",
+  "FriendlyName": "DreamSettingsFSR",
+  "Description": "Optional FSR runtime adapter for DreamSettings.",
+  "Category": "Dream",
+  "CanContainContent": false,
+  "EnabledByDefault": false,
+  "SupportedTargetPlatforms": [
+    "Win64"
+  ],
+  "Modules": [
+    {
+      "Name": "DreamSettingsFSR",
+      "Type": "Runtime",
+      "LoadingPhase": "PostEngineInit",
+      "PlatformAllowList": [
+        "Win64"
+      ]
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "DreamSettings",
+      "Enabled": true
+    },
+    {
+      "Name": "FSR",
+      "Enabled": true
+    }
+  ]
+}

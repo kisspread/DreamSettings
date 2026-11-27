@@ -4,7 +4,7 @@ This Windows example uses Unreal Engine 5.8.4 and the checked-in DreamSettings p
 
 ## Run the example
 
-1. Install UE 5.8.4, the Visual Studio C++ toolchain for Unreal, Git, and Python 3.10 or newer.
+1. Install UE 5.8.4, the Visual Studio C++ toolchain for Unreal, Git, and Python 3.11 or newer.
 2. From the root of the DreamSettings checkout, choose a new directory outside the checkout and outside any other project's `Plugins` folder:
 
    ```powershell

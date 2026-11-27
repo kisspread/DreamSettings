@@ -3,7 +3,7 @@
 	"Version": 1,
 	"VersionName": "0.1.0",
 	"FriendlyName": "DreamSettings",
-	"Description": "Real implementations of a game's settings - display, graphics, audio, controls, accessibility, language - over UE's GameUserSettings, meant to be driven by DreamGUI settings pages.",
+	"Description": "Reusable game settings for Windows PC: display, graphics, audio, controls, accessibility, and language. Includes a DreamGUI settings menu and a C++ API for custom interfaces, with preview, apply, revert, and persistence.",
 	"Category": "UI",
 	"CanContainContent": true,
 	"Installed": false,
